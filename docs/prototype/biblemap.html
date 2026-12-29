@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible Map Screen Saver: Prototype</title>
+<style>
+  html, body { margin:0; height:100%; background:#000; overflow:hidden; }
+  canvas { display:block; width:100vw; height:100vh; cursor:none; }
+  body.moved canvas, body.pointing canvas { cursor:default; }
+  #gear, #settings { position:fixed; font:16px "Palatino Linotype", Palatino, Georgia, serif; color:#3d2410;
+    background:#f2e6c4; border:2px solid #5c4526; }
+  #gear { top:12px; left:12px; padding:6px 12px; cursor:pointer; opacity:0; transition:opacity .4s; }
+  body.moved #gear, body.pointing #gear, #gear:focus-visible { opacity:1; }
+  #settings { top:58px; left:12px; width:300px; padding:14px 18px; }
+  #settings[hidden] { display:none; }
+  #settings input { width:100%; accent-color:#8c2f1b; }
+  #settings select { font:inherit; color:inherit; width:100%; background:#f2e6c4; border:1px solid #5c4526; }
+  #settings button { font:inherit; color:inherit; background:#d9c393; border:1px solid #5c4526; padding:4px 18px; cursor:pointer; }
+  #paceNote { font-size:14px; }
+</style>
+</head>
+<body>
+<canvas id="map"></canvas>
+<button id="gear" type="button">Settings</button>
+<div id="settings" role="dialog" aria-label="Settings" hidden>
+  <label for="pace">Pace: <strong id="paceName"></strong></label>
+  <input id="pace" type="range" min="1" max="5" step="1">
+  <p id="paceNote"></p>
+  <p><label for="testament">Show:</label>
+    <select id="testament">
+      <option value="both">Old and New Testament</option>
+      <option value="ot">Old Testament</option>
+      <option value="nt">New Testament</option>
+    </select></p>
+  <p><label for="start">Start with:</label>
+    <select id="start">
+      <option value="resume">Where I left off</option>
+      <option value="random">A random book</option>
+    </select></p>
+  <button id="done" type="button">Done</button>
+</div>
+<script src="verses.js"></script>
+<script src="events.js"></script>
+<script src="events-ot.js"></script>
+<script src="events-nt.js"></script>
+<script src="geo.js"></script>
+<script src="landmarks.js"></script>
+<script src="map.js"></script>
+</body>
+</html>
