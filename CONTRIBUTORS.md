@@ -1,6 +1,7 @@
 # Contributors
 
 <!--
+The screen saver shows this list in About > Contributors; it is built into the program.
 Each heading starting with ## is a group. Each person is one line, as below.
 Add a person only with their agreement, under the name they want to be shown by.
 -->

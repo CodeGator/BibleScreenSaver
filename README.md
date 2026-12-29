@@ -22,7 +22,7 @@ are approximate, and places that are traditional or debated are marked as such.
 
 ## Install
 
-There is no release yet; until there is, build it as below. From then on, download the `.msi` from the
+Download the `.msi` from the
 [latest release](https://github.com/CodeGator/BibleScreenSaver/releases/latest) and run it,
 then choose **BibleScreenSaver** in Windows' screen saver settings. The
 installer is not code-signed, so Windows may warn before running it.
@@ -67,7 +67,9 @@ The installer is not code-signed, so Windows may warn before running it.
 | `src/host.rs` | Whether the computer is on its battery |
 | `src/settings.rs` | The Settings dialog |
 | `src/options.rs` | Settings stored in the registry |
+| `src/about.rs` | The About window |
 | `src/picture.rs` | Saves pictures of a few events: `cargo test --release -- --ignored` |
+| `assets/` | The About icon |
 
 The lettering uses Palatino Linotype, or Georgia, as installed with Windows. No font is included.
 
@@ -88,11 +90,6 @@ The lettering uses Palatino Linotype, or Georgia, as installed with Windows. No 
 
 With **Dim and slow down on battery**, the screen saver is dimmer, coarser and draws half as often
 while the computer is unplugged.
-
-## Verse text
-
-`data/verses.json` is empty. Add only text you are licensed to use. The NIV has conditions set by
-Biblica, and it cannot be covered by this project's MIT license.
 
 ## Credits
 

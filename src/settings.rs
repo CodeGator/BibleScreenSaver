@@ -1,5 +1,6 @@
-//! The settings dialog.
+//! The settings dialog, and the helpers it shares with the About window.
 
+use crate::about;
 use crate::data::Data;
 use crate::options::{DARK_AFTER, Options, PACE_STEPS, QUALITIES};
 use crate::show::{self, PACES, RANDOM, RESUME, TESTAMENTS};
@@ -16,6 +17,7 @@ const CLASS: &str = "BibleScreenSaver_Dialog";
 
 const ID_OK: i32 = IDOK;
 const ID_CANCEL: i32 = IDCANCEL;
+const ID_ABOUT: i32 = 100;
 const ID_QUALITY: i32 = 101;
 const ID_TESTAMENT: i32 = 102;
 const ID_START: i32 = 103;
@@ -40,12 +42,12 @@ thread_local! {
 }
 
 /// Scales a 96 DPI measurement to the system DPI.
-fn scale(value: i32) -> i32 {
+pub(crate) fn scale(value: i32) -> i32 {
     // SAFETY: Takes no pointers.
     value * unsafe { GetDpiForSystem() } as i32 / 96
 }
 
-fn make_font(points: f32, weight: u32) -> HFONT {
+pub(crate) fn make_font(points: f32, weight: u32) -> HFONT {
     let face = wide("Segoe UI");
     // SAFETY: The strings are NUL terminated and outlive the call.
     unsafe {
@@ -68,7 +70,7 @@ fn make_font(points: f32, weight: u32) -> HFONT {
     }
 }
 
-fn child(
+pub(crate) fn child(
     parent: HWND,
     class: &str,
     text: &str,
@@ -229,7 +231,13 @@ fn selection(dialog: HWND, id: i32) -> usize {
 }
 
 /// Creates a fixed size dialog, centered over its owner or the screen.
-fn dialog(title: &str, owner: HWND, width: i32, height: i32, procedure: WNDPROC) -> HWND {
+pub(crate) fn dialog(
+    title: &str,
+    owner: HWND,
+    width: i32,
+    height: i32,
+    procedure: WNDPROC,
+) -> HWND {
     // One class for each kind of dialog, as a class has one window procedure.
     let kind = procedure.map_or(0, |p| p as usize);
     let (class, title) = (wide(&format!("{CLASS}{kind:x}")), wide(title));
@@ -287,7 +295,12 @@ fn dialog(title: &str, owner: HWND, width: i32, height: i32, procedure: WNDPROC)
 /// # Safety
 ///
 /// The arguments must be the ones Windows gave the dialog's procedure.
-unsafe fn dialog_gone(window: HWND, message: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
+pub(crate) unsafe fn dialog_gone(
+    window: HWND,
+    message: u32,
+    wparam: WPARAM,
+    lparam: LPARAM,
+) -> LRESULT {
     // SAFETY: The caller passes what Windows gave its window procedure.
     unsafe {
         PostMessageW(null_mut(), WM_NULL, 0, 0);
@@ -296,7 +309,7 @@ unsafe fn dialog_gone(window: HWND, message: u32, wparam: WPARAM, lparam: LPARAM
 }
 
 /// Handles messages until the dialog is destroyed.
-fn run_dialog(window: HWND) {
+pub(crate) fn run_dialog(window: HWND) {
     // SAFETY: `message` is a local, filled before it is used.
     unsafe {
         ShowWindow(window, SW_SHOW);
@@ -468,6 +481,7 @@ pub fn show(options: &Options) {
         "Saves power while the computer is unplugged",
     );
 
+    button(window, "About", 0, ID_ABOUT, [12, 312, 82, 28]);
     button(
         window,
         "OK",
@@ -531,6 +545,7 @@ unsafe extern "system" fn settings_proc(
                 list_starts(window, &chosen_start(window));
                 update_labels(window);
             }
+            ID_ABOUT => about::show(window),
             _ => {}
         },
         // SAFETY: These are the arguments Windows passed to the window procedure.
